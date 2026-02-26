@@ -1,7 +1,7 @@
 import { Module } from '@nestjs/common';
 import { MulterModule } from '@nestjs/platform-express';
 import { ConfigModule } from '@nestjs/config';
-import multer from 'multer';
+import  * as multer from 'multer';
 
 import { AudioController } from './audio.controller';
 import { AudioService } from './audio.service';

@@ -19,31 +19,35 @@ export default function Home() {
     }
 
     setIsLoading(true); // Start loading
+  const results : any[]= [];
 
+try {
+  for (let i = 0; i < files.length; i++) {
     const formData = new FormData();
-    for (let i = 0; i < files.length; i++) {
-      formData.append("file", files[i]);
-    }
+    formData.append("file", files[i]);
 
-    try {
-      const res = await fetch("http://localhost:3001/audio/upload", {
-        method: "POST",
-        body: formData,
-      });
+    const res = await fetch("http://localhost:3001/audio/upload", {
+      method: "POST",
+      body: formData,
+    });
 
-      if (res.ok) {
-        const data = await res.json();
-        setResult(data);
-        setMessage("Upload successful!");
-      } else {
-        setMessage("Upload failed");
-      }
-    } catch (err) {
-      console.error(err);
-      setMessage("Error connecting to backend");
-    } finally {
-      setIsLoading(false); // Stop loading
+    if (res.ok) {
+      const data = await res.json();
+      results.push({ filename: files[i].name, ...data });
+    } else {
+      results.push({ filename: files[i].name, status: "error", message: "Upload failed" });
     }
+  }
+
+  setResult(results);
+  setMessage(`${results.length} file(s) processed`);
+} catch (err) {
+  console.error(err);
+  setMessage("Error connecting to backend");
+} finally {
+  setIsLoading(false);
+}
+   
   };
 
   return (
