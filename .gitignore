@@ -1,0 +1,14 @@
+# Dependencies
+node_modules/
+
+# Build outputs
+dist/
+.next/
+coverage/
+
+# Environment files
+.env
+.env.local
+
+# Logs
+npm-debug.log*
